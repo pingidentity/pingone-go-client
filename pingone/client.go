@@ -363,7 +363,6 @@ func (c *APIClient) callAPI(request *http.Request) (*http.Response, error) {
 	if err != nil {
 		return nil, err
 	}
-	slog.Debug("HTTP Request", slog.String("request", string(dump)))
 
 	var bodyBytes []byte
 	if request.Body != nil {
