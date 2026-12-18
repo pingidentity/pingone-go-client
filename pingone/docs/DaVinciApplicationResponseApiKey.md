@@ -5,13 +5,13 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Enabled** | **bool** |  | [default to true]
-**Value** | **string** |  | 
+**Value** | Pointer to **string** |  | [optional] 
 
 ## Methods
 
 ### NewDaVinciApplicationResponseApiKey
 
-`func NewDaVinciApplicationResponseApiKey(enabled bool, value string, ) *DaVinciApplicationResponseApiKey`
+`func NewDaVinciApplicationResponseApiKey(enabled bool, ) *DaVinciApplicationResponseApiKey`
 
 NewDaVinciApplicationResponseApiKey instantiates a new DaVinciApplicationResponseApiKey object
 This constructor will assign default values to properties that have it defined,
@@ -65,6 +65,11 @@ and a boolean to check if the value has been set.
 
 SetValue sets Value field to given value.
 
+### HasValue
+
+`func (o *DaVinciApplicationResponseApiKey) HasValue() bool`
+
+HasValue returns a boolean if a field has been set.
 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)

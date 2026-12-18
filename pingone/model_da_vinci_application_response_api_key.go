@@ -25,8 +25,8 @@ var _ slog.LogValuer = &DaVinciApplicationResponseApiKey{}
 
 // DaVinciApplicationResponseApiKey struct for DaVinciApplicationResponseApiKey
 type DaVinciApplicationResponseApiKey struct {
-	Enabled              bool   `json:"enabled"`
-	Value                string `json:"value"`
+	Enabled              bool    `json:"enabled"`
+	Value                *string `json:"value,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -36,10 +36,9 @@ type _DaVinciApplicationResponseApiKey DaVinciApplicationResponseApiKey
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDaVinciApplicationResponseApiKey(enabled bool, value string) *DaVinciApplicationResponseApiKey {
+func NewDaVinciApplicationResponseApiKey(enabled bool) *DaVinciApplicationResponseApiKey {
 	this := DaVinciApplicationResponseApiKey{}
 	this.Enabled = enabled
-	this.Value = value
 	return &this
 }
 
@@ -77,28 +76,36 @@ func (o *DaVinciApplicationResponseApiKey) SetEnabled(v bool) {
 	o.Enabled = v
 }
 
-// GetValue returns the Value field value
+// GetValue returns the Value field value if set, zero value otherwise.
 func (o *DaVinciApplicationResponseApiKey) GetValue() string {
-	if o == nil {
+	if o == nil || IsNil(o.Value) {
 		var ret string
 		return ret
 	}
-
-	return o.Value
+	return *o.Value
 }
 
-// GetValueOk returns a tuple with the Value field value
+// GetValueOk returns a tuple with the Value field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DaVinciApplicationResponseApiKey) GetValueOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Value) {
 		return nil, false
 	}
-	return &o.Value, true
+	return o.Value, true
 }
 
-// SetValue sets field value
+// HasValue returns a boolean if a field has been set.
+func (o *DaVinciApplicationResponseApiKey) HasValue() bool {
+	if o != nil && !IsNil(o.Value) {
+		return true
+	}
+
+	return false
+}
+
+// SetValue gets a reference to the given string and assigns it to the Value field.
 func (o *DaVinciApplicationResponseApiKey) SetValue(v string) {
-	o.Value = v
+	o.Value = &v
 }
 
 func (o DaVinciApplicationResponseApiKey) MarshalJSON() ([]byte, error) {
@@ -112,7 +119,9 @@ func (o DaVinciApplicationResponseApiKey) MarshalJSON() ([]byte, error) {
 func (o DaVinciApplicationResponseApiKey) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["enabled"] = o.Enabled
-	toSerialize["value"] = o.Value
+	if !IsNil(o.Value) {
+		toSerialize["value"] = o.Value
+	}
 
 	for key, value := range o.AdditionalProperties {
 		toSerialize[key] = value
@@ -127,7 +136,6 @@ func (o *DaVinciApplicationResponseApiKey) UnmarshalJSON(data []byte) (err error
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"enabled",
-		"value",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -169,7 +177,9 @@ func (o DaVinciApplicationResponseApiKey) LogValue() slog.Value {
 	logAttrs := make([]slog.Attr, 0)
 
 	logAttrs = append(logAttrs, slog.Any("enabled", o.Enabled))
-	logAttrs = append(logAttrs, slog.String("value", "****"))
+	if !IsNil(o.Value) {
+		logAttrs = append(logAttrs, slog.String("value", "****"))
+	}
 	logAttrs = append(logAttrs, slog.Any("additionalProperties", o.AdditionalProperties))
 
 	return slog.GroupValue(logAttrs...)

@@ -3893,11 +3893,9 @@ components:
             when the application was last modified.
       required:
       - _links
-      - apiKey
       - environment
       - id
       - name
-      - oauth
       title: DaVinci Application Response
       x-description-python-sdk: This model represents the response body schema for
         a DaVinci application.
@@ -13145,7 +13143,6 @@ components:
           x-description-go-sdk: The API key value.
       required:
       - enabled
-      - value
       title: DaVinci Application Response Api Key
       x-description-python-sdk: An object that contains the API keys for this application.
       x-description-typescript-sdk: An object representing the API keys for this application.
@@ -13265,8 +13262,6 @@ components:
             verify authorization request signatures.
           x-description-go-sdk: The URL of the JWKS keys used to verify authorization
             request signatures.
-      required:
-      - clientSecret
       title: DaVinci Application Response OAuth
       x-description-python-sdk: Represents the OAuth configuration for this application.
       x-description-typescript-sdk: Represents the configuration for OAuth settings
