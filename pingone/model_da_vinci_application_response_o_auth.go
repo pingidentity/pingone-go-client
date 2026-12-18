@@ -13,7 +13,6 @@ package pingone
 
 import (
 	"encoding/json"
-	"fmt"
 	"log/slog"
 )
 
@@ -25,7 +24,7 @@ var _ slog.LogValuer = &DaVinciApplicationResponseOAuth{}
 
 // DaVinciApplicationResponseOAuth struct for DaVinciApplicationResponseOAuth
 type DaVinciApplicationResponseOAuth struct {
-	ClientSecret               string                                     `json:"clientSecret"`
+	ClientSecret               *string                                    `json:"clientSecret,omitempty"`
 	EnforceSignedRequestOpenid *bool                                      `json:"enforceSignedRequestOpenid,omitempty"`
 	GrantTypes                 []DaVinciApplicationResponseOAuthGrantType `json:"grantTypes,omitempty"`
 	LogoutUris                 []string                                   `json:"logoutUris,omitempty"`
@@ -42,9 +41,8 @@ type _DaVinciApplicationResponseOAuth DaVinciApplicationResponseOAuth
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDaVinciApplicationResponseOAuth(clientSecret string) *DaVinciApplicationResponseOAuth {
+func NewDaVinciApplicationResponseOAuth() *DaVinciApplicationResponseOAuth {
 	this := DaVinciApplicationResponseOAuth{}
-	this.ClientSecret = clientSecret
 	return &this
 }
 
@@ -56,28 +54,36 @@ func NewDaVinciApplicationResponseOAuthWithDefaults() *DaVinciApplicationRespons
 	return &this
 }
 
-// GetClientSecret returns the ClientSecret field value
+// GetClientSecret returns the ClientSecret field value if set, zero value otherwise.
 func (o *DaVinciApplicationResponseOAuth) GetClientSecret() string {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecret) {
 		var ret string
 		return ret
 	}
-
-	return o.ClientSecret
+	return *o.ClientSecret
 }
 
-// GetClientSecretOk returns a tuple with the ClientSecret field value
+// GetClientSecretOk returns a tuple with the ClientSecret field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DaVinciApplicationResponseOAuth) GetClientSecretOk() (*string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ClientSecret) {
 		return nil, false
 	}
-	return &o.ClientSecret, true
+	return o.ClientSecret, true
 }
 
-// SetClientSecret sets field value
+// HasClientSecret returns a boolean if a field has been set.
+func (o *DaVinciApplicationResponseOAuth) HasClientSecret() bool {
+	if o != nil && !IsNil(o.ClientSecret) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecret gets a reference to the given string and assigns it to the ClientSecret field.
 func (o *DaVinciApplicationResponseOAuth) SetClientSecret(v string) {
-	o.ClientSecret = v
+	o.ClientSecret = &v
 }
 
 // GetEnforceSignedRequestOpenid returns the EnforceSignedRequestOpenid field value if set, zero value otherwise.
@@ -314,7 +320,9 @@ func (o DaVinciApplicationResponseOAuth) MarshalJSON() ([]byte, error) {
 
 func (o DaVinciApplicationResponseOAuth) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["clientSecret"] = o.ClientSecret
+	if !IsNil(o.ClientSecret) {
+		toSerialize["clientSecret"] = o.ClientSecret
+	}
 	if !IsNil(o.EnforceSignedRequestOpenid) {
 		toSerialize["enforceSignedRequestOpenid"] = o.EnforceSignedRequestOpenid
 	}
@@ -345,27 +353,6 @@ func (o DaVinciApplicationResponseOAuth) ToMap() (map[string]interface{}, error)
 }
 
 func (o *DaVinciApplicationResponseOAuth) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"clientSecret",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v when unmarshaling DaVinciApplicationResponseOAuth", requiredProperty)
-		}
-	}
-
 	varDaVinciApplicationResponseOAuth := _DaVinciApplicationResponseOAuth{}
 
 	err = json.Unmarshal(data, &varDaVinciApplicationResponseOAuth)
@@ -396,7 +383,9 @@ func (o *DaVinciApplicationResponseOAuth) UnmarshalJSON(data []byte) (err error)
 func (o DaVinciApplicationResponseOAuth) LogValue() slog.Value {
 	logAttrs := make([]slog.Attr, 0)
 
-	logAttrs = append(logAttrs, slog.String("clientSecret", "****"))
+	if !IsNil(o.ClientSecret) {
+		logAttrs = append(logAttrs, slog.String("clientSecret", "****"))
+	}
 	if !IsNil(o.EnforceSignedRequestOpenid) {
 		logAttrs = append(logAttrs, slog.Any("enforceSignedRequestOpenid", *o.EnforceSignedRequestOpenid))
 	}

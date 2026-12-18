@@ -26,14 +26,14 @@ var _ slog.LogValuer = &DaVinciApplicationResponse{}
 
 // DaVinciApplicationResponse struct for DaVinciApplicationResponse
 type DaVinciApplicationResponse struct {
-	Links                DaVinciApplicationResponseLinks  `json:"_links"`
-	ApiKey               DaVinciApplicationResponseApiKey `json:"apiKey"`
-	Environment          ResourceRelationshipReadOnly     `json:"environment"`
-	Id                   string                           `json:"id"`
-	Name                 string                           `json:"name"`
-	Oauth                DaVinciApplicationResponseOAuth  `json:"oauth"`
-	CreatedAt            *time.Time                       `json:"createdAt,omitempty"`
-	UpdatedAt            *time.Time                       `json:"updatedAt,omitempty"`
+	Links                DaVinciApplicationResponseLinks   `json:"_links"`
+	ApiKey               *DaVinciApplicationResponseApiKey `json:"apiKey,omitempty"`
+	Environment          ResourceRelationshipReadOnly      `json:"environment"`
+	Id                   string                            `json:"id"`
+	Name                 string                            `json:"name"`
+	Oauth                *DaVinciApplicationResponseOAuth  `json:"oauth,omitempty"`
+	CreatedAt            *time.Time                        `json:"createdAt,omitempty"`
+	UpdatedAt            *time.Time                        `json:"updatedAt,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -43,14 +43,12 @@ type _DaVinciApplicationResponse DaVinciApplicationResponse
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewDaVinciApplicationResponse(links DaVinciApplicationResponseLinks, apiKey DaVinciApplicationResponseApiKey, environment ResourceRelationshipReadOnly, id string, name string, oauth DaVinciApplicationResponseOAuth) *DaVinciApplicationResponse {
+func NewDaVinciApplicationResponse(links DaVinciApplicationResponseLinks, environment ResourceRelationshipReadOnly, id string, name string) *DaVinciApplicationResponse {
 	this := DaVinciApplicationResponse{}
 	this.Links = links
-	this.ApiKey = apiKey
 	this.Environment = environment
 	this.Id = id
 	this.Name = name
-	this.Oauth = oauth
 	return &this
 }
 
@@ -86,28 +84,36 @@ func (o *DaVinciApplicationResponse) SetLinks(v DaVinciApplicationResponseLinks)
 	o.Links = v
 }
 
-// GetApiKey returns the ApiKey field value
+// GetApiKey returns the ApiKey field value if set, zero value otherwise.
 func (o *DaVinciApplicationResponse) GetApiKey() DaVinciApplicationResponseApiKey {
-	if o == nil {
+	if o == nil || IsNil(o.ApiKey) {
 		var ret DaVinciApplicationResponseApiKey
 		return ret
 	}
-
-	return o.ApiKey
+	return *o.ApiKey
 }
 
-// GetApiKeyOk returns a tuple with the ApiKey field value
+// GetApiKeyOk returns a tuple with the ApiKey field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DaVinciApplicationResponse) GetApiKeyOk() (*DaVinciApplicationResponseApiKey, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ApiKey) {
 		return nil, false
 	}
-	return &o.ApiKey, true
+	return o.ApiKey, true
 }
 
-// SetApiKey sets field value
+// HasApiKey returns a boolean if a field has been set.
+func (o *DaVinciApplicationResponse) HasApiKey() bool {
+	if o != nil && !IsNil(o.ApiKey) {
+		return true
+	}
+
+	return false
+}
+
+// SetApiKey gets a reference to the given DaVinciApplicationResponseApiKey and assigns it to the ApiKey field.
 func (o *DaVinciApplicationResponse) SetApiKey(v DaVinciApplicationResponseApiKey) {
-	o.ApiKey = v
+	o.ApiKey = &v
 }
 
 // GetEnvironment returns the Environment field value
@@ -182,28 +188,36 @@ func (o *DaVinciApplicationResponse) SetName(v string) {
 	o.Name = v
 }
 
-// GetOauth returns the Oauth field value
+// GetOauth returns the Oauth field value if set, zero value otherwise.
 func (o *DaVinciApplicationResponse) GetOauth() DaVinciApplicationResponseOAuth {
-	if o == nil {
+	if o == nil || IsNil(o.Oauth) {
 		var ret DaVinciApplicationResponseOAuth
 		return ret
 	}
-
-	return o.Oauth
+	return *o.Oauth
 }
 
-// GetOauthOk returns a tuple with the Oauth field value
+// GetOauthOk returns a tuple with the Oauth field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *DaVinciApplicationResponse) GetOauthOk() (*DaVinciApplicationResponseOAuth, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Oauth) {
 		return nil, false
 	}
-	return &o.Oauth, true
+	return o.Oauth, true
 }
 
-// SetOauth sets field value
+// HasOauth returns a boolean if a field has been set.
+func (o *DaVinciApplicationResponse) HasOauth() bool {
+	if o != nil && !IsNil(o.Oauth) {
+		return true
+	}
+
+	return false
+}
+
+// SetOauth gets a reference to the given DaVinciApplicationResponseOAuth and assigns it to the Oauth field.
 func (o *DaVinciApplicationResponse) SetOauth(v DaVinciApplicationResponseOAuth) {
-	o.Oauth = v
+	o.Oauth = &v
 }
 
 // GetCreatedAt returns the CreatedAt field value if set, zero value otherwise.
@@ -281,11 +295,15 @@ func (o DaVinciApplicationResponse) MarshalJSON() ([]byte, error) {
 func (o DaVinciApplicationResponse) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["_links"] = o.Links
-	toSerialize["apiKey"] = o.ApiKey
+	if !IsNil(o.ApiKey) {
+		toSerialize["apiKey"] = o.ApiKey
+	}
 	toSerialize["environment"] = o.Environment
 	toSerialize["id"] = o.Id
 	toSerialize["name"] = o.Name
-	toSerialize["oauth"] = o.Oauth
+	if !IsNil(o.Oauth) {
+		toSerialize["oauth"] = o.Oauth
+	}
 	if !IsNil(o.CreatedAt) {
 		toSerialize["createdAt"] = o.CreatedAt
 	}
@@ -306,11 +324,9 @@ func (o *DaVinciApplicationResponse) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"_links",
-		"apiKey",
 		"environment",
 		"id",
 		"name",
-		"oauth",
 	}
 
 	allProperties := make(map[string]interface{})
@@ -358,11 +374,15 @@ func (o DaVinciApplicationResponse) LogValue() slog.Value {
 	logAttrs := make([]slog.Attr, 0)
 
 	logAttrs = append(logAttrs, slog.Any("_links", o.Links))
-	logAttrs = append(logAttrs, slog.Any("apiKey", o.ApiKey))
+	if !IsNil(o.ApiKey) {
+		logAttrs = append(logAttrs, slog.Any("apiKey", *o.ApiKey))
+	}
 	logAttrs = append(logAttrs, slog.Any("environment", o.Environment))
 	logAttrs = append(logAttrs, slog.Any("id", o.Id))
 	logAttrs = append(logAttrs, slog.Any("name", o.Name))
-	logAttrs = append(logAttrs, slog.Any("oauth", o.Oauth))
+	if !IsNil(o.Oauth) {
+		logAttrs = append(logAttrs, slog.Any("oauth", *o.Oauth))
+	}
 	if !IsNil(o.CreatedAt) {
 		logAttrs = append(logAttrs, slog.Any("createdAt", *o.CreatedAt))
 	}

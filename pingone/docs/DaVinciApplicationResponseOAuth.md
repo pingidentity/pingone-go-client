@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**ClientSecret** | **string** |  | 
+**ClientSecret** | Pointer to **string** |  | [optional] 
 **EnforceSignedRequestOpenid** | Pointer to **bool** |  | [optional] 
 **GrantTypes** | Pointer to [**[]DaVinciApplicationResponseOAuthGrantType**](DaVinciApplicationResponseOAuthGrantType.md) |  | [optional] [default to [authorizationCode]]
 **LogoutUris** | Pointer to **[]string** |  | [optional] 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewDaVinciApplicationResponseOAuth
 
-`func NewDaVinciApplicationResponseOAuth(clientSecret string, ) *DaVinciApplicationResponseOAuth`
+`func NewDaVinciApplicationResponseOAuth() *DaVinciApplicationResponseOAuth`
 
 NewDaVinciApplicationResponseOAuth instantiates a new DaVinciApplicationResponseOAuth object
 This constructor will assign default values to properties that have it defined,
@@ -51,6 +51,11 @@ and a boolean to check if the value has been set.
 
 SetClientSecret sets ClientSecret field to given value.
 
+### HasClientSecret
+
+`func (o *DaVinciApplicationResponseOAuth) HasClientSecret() bool`
+
+HasClientSecret returns a boolean if a field has been set.
 
 ### GetEnforceSignedRequestOpenid
 
