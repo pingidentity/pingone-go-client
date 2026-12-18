@@ -5,6 +5,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **ClientSecret** | Pointer to **string** |  | [optional] 
+**ClientSecretHash** | Pointer to **string** | A SHA-256 hash of the OAuth client secret in &#x60;sha256:&lt;hash&gt;&#x60; format. This can be used to determine whether the OAuth client secret has changed. | [optional] [readonly] 
 **EnforceSignedRequestOpenid** | Pointer to **bool** |  | [optional] 
 **GrantTypes** | Pointer to [**[]DaVinciApplicationResponseOAuthGrantType**](DaVinciApplicationResponseOAuthGrantType.md) |  | [optional] [default to [authorizationCode]]
 **LogoutUris** | Pointer to **[]string** |  | [optional] 
@@ -56,6 +57,31 @@ SetClientSecret sets ClientSecret field to given value.
 `func (o *DaVinciApplicationResponseOAuth) HasClientSecret() bool`
 
 HasClientSecret returns a boolean if a field has been set.
+
+### GetClientSecretHash
+
+`func (o *DaVinciApplicationResponseOAuth) GetClientSecretHash() string`
+
+GetClientSecretHash returns the ClientSecretHash field if non-nil, zero value otherwise.
+
+### GetClientSecretHashOk
+
+`func (o *DaVinciApplicationResponseOAuth) GetClientSecretHashOk() (*string, bool)`
+
+GetClientSecretHashOk returns a tuple with the ClientSecretHash field if it's non-nil, zero value otherwise
+and a boolean to check if the value has been set.
+
+### SetClientSecretHash
+
+`func (o *DaVinciApplicationResponseOAuth) SetClientSecretHash(v string)`
+
+SetClientSecretHash sets ClientSecretHash field to given value.
+
+### HasClientSecretHash
+
+`func (o *DaVinciApplicationResponseOAuth) HasClientSecretHash() bool`
+
+HasClientSecretHash returns a boolean if a field has been set.
 
 ### GetEnforceSignedRequestOpenid
 

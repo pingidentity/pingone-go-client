@@ -24,7 +24,9 @@ var _ slog.LogValuer = &DaVinciApplicationResponseOAuth{}
 
 // DaVinciApplicationResponseOAuth struct for DaVinciApplicationResponseOAuth
 type DaVinciApplicationResponseOAuth struct {
-	ClientSecret               *string                                    `json:"clientSecret,omitempty"`
+	ClientSecret *string `json:"clientSecret,omitempty"`
+	// A SHA-256 hash of the OAuth client secret in `sha256:<hash>` format. This can be used to determine whether the OAuth client secret has changed.
+	ClientSecretHash           *string                                    `json:"clientSecretHash,omitempty"`
 	EnforceSignedRequestOpenid *bool                                      `json:"enforceSignedRequestOpenid,omitempty"`
 	GrantTypes                 []DaVinciApplicationResponseOAuthGrantType `json:"grantTypes,omitempty"`
 	LogoutUris                 []string                                   `json:"logoutUris,omitempty"`
@@ -84,6 +86,38 @@ func (o *DaVinciApplicationResponseOAuth) HasClientSecret() bool {
 // SetClientSecret gets a reference to the given string and assigns it to the ClientSecret field.
 func (o *DaVinciApplicationResponseOAuth) SetClientSecret(v string) {
 	o.ClientSecret = &v
+}
+
+// GetClientSecretHash returns the ClientSecretHash field value if set, zero value otherwise.
+func (o *DaVinciApplicationResponseOAuth) GetClientSecretHash() string {
+	if o == nil || IsNil(o.ClientSecretHash) {
+		var ret string
+		return ret
+	}
+	return *o.ClientSecretHash
+}
+
+// GetClientSecretHashOk returns a tuple with the ClientSecretHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DaVinciApplicationResponseOAuth) GetClientSecretHashOk() (*string, bool) {
+	if o == nil || IsNil(o.ClientSecretHash) {
+		return nil, false
+	}
+	return o.ClientSecretHash, true
+}
+
+// HasClientSecretHash returns a boolean if a field has been set.
+func (o *DaVinciApplicationResponseOAuth) HasClientSecretHash() bool {
+	if o != nil && !IsNil(o.ClientSecretHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetClientSecretHash gets a reference to the given string and assigns it to the ClientSecretHash field.
+func (o *DaVinciApplicationResponseOAuth) SetClientSecretHash(v string) {
+	o.ClientSecretHash = &v
 }
 
 // GetEnforceSignedRequestOpenid returns the EnforceSignedRequestOpenid field value if set, zero value otherwise.
@@ -323,6 +357,9 @@ func (o DaVinciApplicationResponseOAuth) ToMap() (map[string]interface{}, error)
 	if !IsNil(o.ClientSecret) {
 		toSerialize["clientSecret"] = o.ClientSecret
 	}
+	if !IsNil(o.ClientSecretHash) {
+		toSerialize["clientSecretHash"] = o.ClientSecretHash
+	}
 	if !IsNil(o.EnforceSignedRequestOpenid) {
 		toSerialize["enforceSignedRequestOpenid"] = o.EnforceSignedRequestOpenid
 	}
@@ -367,6 +404,7 @@ func (o *DaVinciApplicationResponseOAuth) UnmarshalJSON(data []byte) (err error)
 
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "clientSecret")
+		delete(additionalProperties, "clientSecretHash")
 		delete(additionalProperties, "enforceSignedRequestOpenid")
 		delete(additionalProperties, "grantTypes")
 		delete(additionalProperties, "logoutUris")
@@ -385,6 +423,9 @@ func (o DaVinciApplicationResponseOAuth) LogValue() slog.Value {
 
 	if !IsNil(o.ClientSecret) {
 		logAttrs = append(logAttrs, slog.String("clientSecret", "****"))
+	}
+	if !IsNil(o.ClientSecretHash) {
+		logAttrs = append(logAttrs, slog.Any("clientSecretHash", *o.ClientSecretHash))
 	}
 	if !IsNil(o.EnforceSignedRequestOpenid) {
 		logAttrs = append(logAttrs, slog.Any("enforceSignedRequestOpenid", *o.EnforceSignedRequestOpenid))

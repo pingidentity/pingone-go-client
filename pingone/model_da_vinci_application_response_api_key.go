@@ -25,8 +25,10 @@ var _ slog.LogValuer = &DaVinciApplicationResponseApiKey{}
 
 // DaVinciApplicationResponseApiKey struct for DaVinciApplicationResponseApiKey
 type DaVinciApplicationResponseApiKey struct {
-	Enabled              bool    `json:"enabled"`
-	Value                *string `json:"value,omitempty"`
+	Enabled bool    `json:"enabled"`
+	Value   *string `json:"value,omitempty"`
+	// A SHA-256 hash of the API key value in `sha256:<hash>` format. This can be used to determine whether the API key value has changed.
+	ValueHash            *string `json:"valueHash,omitempty"`
 	AdditionalProperties map[string]interface{}
 }
 
@@ -108,6 +110,38 @@ func (o *DaVinciApplicationResponseApiKey) SetValue(v string) {
 	o.Value = &v
 }
 
+// GetValueHash returns the ValueHash field value if set, zero value otherwise.
+func (o *DaVinciApplicationResponseApiKey) GetValueHash() string {
+	if o == nil || IsNil(o.ValueHash) {
+		var ret string
+		return ret
+	}
+	return *o.ValueHash
+}
+
+// GetValueHashOk returns a tuple with the ValueHash field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *DaVinciApplicationResponseApiKey) GetValueHashOk() (*string, bool) {
+	if o == nil || IsNil(o.ValueHash) {
+		return nil, false
+	}
+	return o.ValueHash, true
+}
+
+// HasValueHash returns a boolean if a field has been set.
+func (o *DaVinciApplicationResponseApiKey) HasValueHash() bool {
+	if o != nil && !IsNil(o.ValueHash) {
+		return true
+	}
+
+	return false
+}
+
+// SetValueHash gets a reference to the given string and assigns it to the ValueHash field.
+func (o *DaVinciApplicationResponseApiKey) SetValueHash(v string) {
+	o.ValueHash = &v
+}
+
 func (o DaVinciApplicationResponseApiKey) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -121,6 +155,9 @@ func (o DaVinciApplicationResponseApiKey) ToMap() (map[string]interface{}, error
 	toSerialize["enabled"] = o.Enabled
 	if !IsNil(o.Value) {
 		toSerialize["value"] = o.Value
+	}
+	if !IsNil(o.ValueHash) {
+		toSerialize["valueHash"] = o.ValueHash
 	}
 
 	for key, value := range o.AdditionalProperties {
@@ -167,6 +204,7 @@ func (o *DaVinciApplicationResponseApiKey) UnmarshalJSON(data []byte) (err error
 	if err = json.Unmarshal(data, &additionalProperties); err == nil {
 		delete(additionalProperties, "enabled")
 		delete(additionalProperties, "value")
+		delete(additionalProperties, "valueHash")
 		o.AdditionalProperties = additionalProperties
 	}
 
@@ -179,6 +217,9 @@ func (o DaVinciApplicationResponseApiKey) LogValue() slog.Value {
 	logAttrs = append(logAttrs, slog.Any("enabled", o.Enabled))
 	if !IsNil(o.Value) {
 		logAttrs = append(logAttrs, slog.String("value", "****"))
+	}
+	if !IsNil(o.ValueHash) {
+		logAttrs = append(logAttrs, slog.Any("valueHash", *o.ValueHash))
 	}
 	logAttrs = append(logAttrs, slog.Any("additionalProperties", o.AdditionalProperties))
 

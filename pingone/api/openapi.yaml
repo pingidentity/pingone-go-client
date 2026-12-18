@@ -3592,6 +3592,7 @@ components:
             environment:
               id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
             apiKey:
+              valueHash: valueHash
               value: value
               enabled: true
             _links:
@@ -3634,6 +3635,7 @@ components:
               logoutUris:
               - logoutUris
               - logoutUris
+              clientSecretHash: clientSecretHash
               enforceSignedRequestOpenid: true
               clientSecret: clientSecret
               scopes:
@@ -3649,6 +3651,7 @@ components:
             environment:
               id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
             apiKey:
+              valueHash: valueHash
               value: value
               enabled: true
             _links:
@@ -3691,6 +3694,7 @@ components:
               logoutUris:
               - logoutUris
               - logoutUris
+              clientSecretHash: clientSecretHash
               enforceSignedRequestOpenid: true
               clientSecret: clientSecret
               scopes:
@@ -3794,6 +3798,7 @@ components:
         environment:
           id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
         apiKey:
+          valueHash: valueHash
           value: value
           enabled: true
         _links:
@@ -3836,6 +3841,7 @@ components:
           logoutUris:
           - logoutUris
           - logoutUris
+          clientSecretHash: clientSecretHash
           enforceSignedRequestOpenid: true
           clientSecret: clientSecret
           scopes:
@@ -12812,6 +12818,7 @@ components:
           environment:
             id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           apiKey:
+            valueHash: valueHash
             value: value
             enabled: true
           _links:
@@ -12854,6 +12861,7 @@ components:
             logoutUris:
             - logoutUris
             - logoutUris
+            clientSecretHash: clientSecretHash
             enforceSignedRequestOpenid: true
             clientSecret: clientSecret
             scopes:
@@ -12869,6 +12877,7 @@ components:
           environment:
             id: 046b6c7f-0b8a-43b9-b35d-6489e6daee91
           apiKey:
+            valueHash: valueHash
             value: value
             enabled: true
           _links:
@@ -12911,6 +12920,7 @@ components:
             logoutUris:
             - logoutUris
             - logoutUris
+            clientSecretHash: clientSecretHash
             enforceSignedRequestOpenid: true
             clientSecret: clientSecret
             scopes:
@@ -13122,6 +13132,7 @@ components:
       title: DaVinci Application Response _links
     DaVinci_Application_Response_Api_Key:
       example:
+        valueHash: valueHash
         value: value
         enabled: true
       properties:
@@ -13141,6 +13152,11 @@ components:
           x-description-python-sdk: A string containing the API key value.
           x-description-typescript-sdk: A string containing the API key value.
           x-description-go-sdk: The API key value.
+        valueHash:
+          description: A SHA-256 hash of the API key value in `sha256:<hash>` format.
+            This can be used to determine whether the API key value has changed.
+          readOnly: true
+          type: string
       required:
       - enabled
       title: DaVinci Application Response Api Key
@@ -13170,6 +13186,7 @@ components:
         logoutUris:
         - logoutUris
         - logoutUris
+        clientSecretHash: clientSecretHash
         enforceSignedRequestOpenid: true
         clientSecret: clientSecret
         scopes:
@@ -13190,6 +13207,12 @@ components:
           x-description-typescript-sdk: A string containing the OAuth client secret.
           x-description-go-sdk: ClientSecret is a string that stores the OAuth client
             secret.
+        clientSecretHash:
+          description: A SHA-256 hash of the OAuth client secret in `sha256:<hash>`
+            format. This can be used to determine whether the OAuth client secret
+            has changed.
+          readOnly: true
+          type: string
         enforceSignedRequestOpenid:
           title: DaVinci Application Response OAuth Enforce Signed Request Openid
           type: boolean
