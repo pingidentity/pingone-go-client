@@ -3899,9 +3899,11 @@ components:
             when the application was last modified.
       required:
       - _links
+      - apiKey
       - environment
       - id
       - name
+      - oauth
       title: DaVinci Application Response
       x-description-python-sdk: This model represents the response body schema for
         a DaVinci application.

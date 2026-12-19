@@ -5,11 +5,11 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **Links** | [**DaVinciApplicationResponseLinks**](DaVinciApplicationResponseLinks.md) |  | 
-**ApiKey** | Pointer to [**DaVinciApplicationResponseApiKey**](DaVinciApplicationResponseApiKey.md) |  | [optional] 
+**ApiKey** | [**DaVinciApplicationResponseApiKey**](DaVinciApplicationResponseApiKey.md) |  | 
 **Environment** | [**ResourceRelationshipReadOnly**](ResourceRelationshipReadOnly.md) |  | 
 **Id** | **string** |  | 
 **Name** | **string** |  | 
-**Oauth** | Pointer to [**DaVinciApplicationResponseOAuth**](DaVinciApplicationResponseOAuth.md) |  | [optional] 
+**Oauth** | [**DaVinciApplicationResponseOAuth**](DaVinciApplicationResponseOAuth.md) |  | 
 **CreatedAt** | Pointer to **time.Time** |  | [optional] 
 **UpdatedAt** | Pointer to **time.Time** |  | [optional] 
 
@@ -17,7 +17,7 @@ Name | Type | Description | Notes
 
 ### NewDaVinciApplicationResponse
 
-`func NewDaVinciApplicationResponse(links DaVinciApplicationResponseLinks, environment ResourceRelationshipReadOnly, id string, name string, ) *DaVinciApplicationResponse`
+`func NewDaVinciApplicationResponse(links DaVinciApplicationResponseLinks, apiKey DaVinciApplicationResponseApiKey, environment ResourceRelationshipReadOnly, id string, name string, oauth DaVinciApplicationResponseOAuth, ) *DaVinciApplicationResponse`
 
 NewDaVinciApplicationResponse instantiates a new DaVinciApplicationResponse object
 This constructor will assign default values to properties that have it defined,
@@ -71,11 +71,6 @@ and a boolean to check if the value has been set.
 
 SetApiKey sets ApiKey field to given value.
 
-### HasApiKey
-
-`func (o *DaVinciApplicationResponse) HasApiKey() bool`
-
-HasApiKey returns a boolean if a field has been set.
 
 ### GetEnvironment
 
@@ -156,11 +151,6 @@ and a boolean to check if the value has been set.
 
 SetOauth sets Oauth field to given value.
 
-### HasOauth
-
-`func (o *DaVinciApplicationResponse) HasOauth() bool`
-
-HasOauth returns a boolean if a field has been set.
 
 ### GetCreatedAt
 
